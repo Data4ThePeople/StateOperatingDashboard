@@ -463,6 +463,14 @@ def childcare_by_tract_il():
     return n, good, max(edited).isoformat(), total, len(miss)
 
 
+def childcare_by_tract_ia():
+    """Iowa: no public file lists every licensed center and registered child development home with its address (Iowa
+    HHS publishes only PDF lists of IQ4K-rated programs, and the Iowa Child Care Connect search has no export), so the
+    child care measures are left out until one is saved."""
+    print("child care: no Iowa provider file; child care measures left out")
+    return None, None, None, 0, 0
+
+
 GA_LICENSED = ("Child Care Learning Center", "Family Child Care Learning Home")
 GEOCODER = "https://geocoding.geo.census.gov/geocoder/geographies/addressbatch"
 
@@ -613,7 +621,7 @@ if __name__ == "__main__":
 
     # --- child care
     ccn, ccg, cc_pulled, cc_total, cc_miss = {"oh": childcare_by_tract, "ga": childcare_by_tract_ga,
-                                              "il": childcare_by_tract_il}[ST_ID]()
+                                              "il": childcare_by_tract_il, "ia": childcare_by_tract_ia}[ST_ID]()
 
     # --- assemble
     measures, county, series, district, tract, tract_moe, tract_weak = {}, {}, {}, {}, {}, {}, {}
@@ -761,6 +769,15 @@ if __name__ == "__main__":
 
     # trims: drop empty series
     series = {i: {g: s for g, s in v.items() if s and len(s) > 1} for i, v in series.items()}
+    # A layer that drops withheld years (QCEW wages for Adams County, Iowa, in 2015 and 2018) leaves a place with fewer
+    # periods than the rest. Put those years back as blanks, so every place has the same periods in the same order.
+    for i, v in series.items():
+        per = sorted({p for s in v.values() for p, _ in s})
+        for g, s in v.items():
+            if [p for p, _ in s] != per:
+                have = dict(s)
+                v[g] = [[p, have.get(p)] for p in per]
+                print(f"   {i}: {g} has no value for {[p for p in per if p not in have]}; shown as blank")
     data = {"dims": WM.DIMENSIONS, "measures": measures, "tract_ids": tids, "county": county, "series": series,
             "district": district, "tract": tract, "tract_moe": tract_moe, "tract_weak": tract_weak,
             SK: ohio, SK + "_moe": ohio_moe, "us": us, "cv_max": CV_MAX, "ctx": ctx,

@@ -17,6 +17,10 @@ Interactive pages built from public federal and state data by Data 4 The People.
   The same page for Illinois's 102 counties, 17 congressional districts and census tracts, with Illinois school
   data from the State Board of Education and child care ratings from the Illinois Early Childhood Asset Map. The
   measure list is in `docs/MEASURES_IL.md`.
+- **Iowa Community Well-Being:** https://data4thepeople.github.io/StateOperatingDashboard/iowa/
+  The same page for Iowa's 99 counties, 4 congressional districts and census tracts, with Iowa school data from the
+  Iowa Department of Education. Child care measures are not on this page yet: Iowa has no public file that lists every
+  licensed program with its address. The measure list is in `docs/MEASURES_IA.md`.
 - **Ohio's 10th Congressional District:** https://data4thepeople.github.io/StateOperatingDashboard/oh10/
   Census tracts under the congressional map the Ohio Redistricting Commission adopted on October 31, 2025.
 - **Illinois's 6th Congressional District:** https://data4thepeople.github.io/StateOperatingDashboard/il06/
@@ -28,7 +32,7 @@ Interactive pages built from public federal and state data by Data 4 The People.
 |---|---|
 | `dist/` | The built pages. GitHub Pages serves this folder. Each page is one self-contained HTML file, except the Well-Being page, which loads its census tract layer from `dist/wellbeing/tracts.json` after the first map is drawn. |
 | `scripts/` | Python that pulls each source and writes one layer file, plus the page builders and HTML templates. |
-| `data/processed/` | The layer files the pages are built from (JSON). Ohio's are at the top level; Georgia's and Illinois's are in `data/processed/ga/` and `data/processed/il/`. Raw downloads are not kept in the repo. |
+| `data/processed/` | The layer files the pages are built from (JSON). Ohio's are at the top level; Georgia's, Illinois's and Iowa's are in `data/processed/ga/`, `data/processed/il/` and `data/processed/ia/`. Raw downloads are not kept in the repo. |
 | `DATASETS.md` | Every source: what it is, where it comes from, vintage, coverage, quirks and how we use it. |
 | `TIEOUT.md` | Checks of the built pages against the sources, including what has not been checked yet. |
 | `docs/` | The layer file format and notes on each dataset. |
@@ -52,8 +56,9 @@ Interactive pages built from public federal and state data by Data 4 The People.
   Department of Early Care and Learning provider list.
 - Illinois State Board of Education Report Card data and the Illinois Early Childhood Asset Map (University of
   Illinois) child care layers.
+- Iowa Department of Education district files (ISASP test results and chronic absenteeism).
 - District lines: the Ohio Redistricting Commission's block assignment file (Ohio) and the Census Bureau's
-  119th Congress block file (Georgia, Illinois and IL-6).
+  119th Congress block file (Georgia, Illinois, Iowa and IL-6).
 
 `DATASETS.md` has the details for each one.
 
@@ -83,6 +88,9 @@ unset D4TP_STATE
 
 # Illinois Community Well-Being: the same with D4TP_STATE=il; 48_schools_il.py replaces 40_reading.py and
 # 44_schools.py, and child care comes from IECAM inside 71_wb_data.py. Writes dist/illinois/.
+
+# Iowa Community Well-Being: the same with D4TP_STATE=ia; 49_schools_ia.py replaces 40_reading.py and
+# 44_schools.py. Iowa has no child care layer yet. Writes dist/iowa/.
 
 # District pages (key: oh10 or il06)
 python scripts/60_district_geo.py il06

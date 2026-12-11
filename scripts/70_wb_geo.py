@@ -18,6 +18,7 @@ Run: .venv/bin/python scripts/70_wb_geo.py
 import io
 import json
 import math
+import time
 import zipfile
 from urllib.parse import urlencode
 
@@ -59,7 +60,14 @@ def rings(geom):
 def tiger(layer, where, name, fields="GEOID,COUNTY", geometry=True, fmt="geojson", url=TIGER, offset="0.0004"):
     q = dict(where=where, outFields=fields, returnGeometry="true" if geometry else "false", outSR="4326",
              maxAllowableOffset=offset, geometryPrecision="5", f=fmt)
-    j = json.loads(cached(RAW / KEY / name, url.format(layer) + urlencode(q)))
+    for attempt in range(4):
+        j = json.loads(cached(RAW / KEY / name, url.format(layer) + urlencode(q)))
+        if "error" not in j:
+            break
+        (RAW / KEY / name).unlink()      # a server timeout is not data: drop it from the cache and ask again
+        print(f"   {name}: TIGERweb error {j['error'].get('code')}, retrying")
+        time.sleep(10 * (attempt + 1))
+    assert "error" not in j, (name, j["error"])
     assert not j.get("exceededTransferLimit") and not j.get("properties", {}).get("exceededTransferLimit"), name
     return j
 
@@ -97,7 +105,7 @@ if __name__ == "__main__":
     m["tract"] = m.Block.str[:11]
     cdpop = m[m.cd != "ZZ"].groupby("cd")["pop"].sum()
     print("district 2020 populations:", dict(cdpop))
-    assert len(cdpop) == CFG["districts"] and cdpop.max() - cdpop.min() <= CFG["pop_spread"], "districts should be within a person or two of each other"
+    assert len(cdpop) == CFG["districts"] and cdpop.max() - cdpop.min() <= CFG["pop_spread"], "districts should be within the population spread set in states.py"
 
     # place names
     zp = zipfile.ZipFile(io.BytesIO(cached(RAW / KEY / BAF_PLACE.rsplit("/", 1)[1], BAF_PLACE)))

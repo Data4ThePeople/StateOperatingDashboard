@@ -239,6 +239,44 @@ STATE_TEXT = {
                    "State library grants, transit funding, broadband expansion grants, park district and recreation "
                    "programs."),
     },
+    "ia": {
+        "childcare": ("Iowa Department of Health and Human Services (child care licensing and registration, Child Care "
+                      "Assistance, IQ4K quality ratings); Iowa Department of Education (Statewide Voluntary Preschool "
+                      "Program); U.S. Department of Health and Human Services, Administration for Children and Families "
+                      "(Child Care and Development Fund, Head Start).",
+                      "Child Care Assistance, IQ4K, Statewide Voluntary Preschool Program, Head Start and Early Head "
+                      "Start."),
+        "education": ("Local school districts and charter schools; Area Education Agencies; Iowa Department of Education; "
+                      "U.S. Department of Education (Title I, special education).",
+                      "State school aid, Title I, IDEA special education, school meals."),
+        "economic": ("Iowa Department of Health and Human Services (SNAP, Family Investment Program cash aid); USDA Food "
+                     "and Nutrition Service (SNAP); Social Security Administration (SSI); Internal Revenue Service and "
+                     "Iowa Department of Revenue (federal and Iowa Earned Income Tax Credits).",
+                     "SNAP, Family Investment Program (TANF), SSI, federal and Iowa Earned Income Tax Credits, WIC, "
+                     "school meals, home energy assistance."),
+        "jobs": ("Iowa Workforce Development (unemployment insurance, IowaWORKS centers) and local workforce boards; "
+                 "Iowa's community colleges; Iowa Economic Development Authority; U.S. Department of Labor.",
+                 "Unemployment insurance, Workforce Innovation and Opportunity Act training, apprenticeships, community "
+                 "college career programs."),
+        "housing": ("Local public housing authorities (vouchers, public housing); Iowa Finance Authority (Low-Income "
+                    "Housing Tax Credits, rental help); Iowa Economic Development Authority (Community Development Block "
+                    "Grants for smaller communities); U.S. Department of Housing and Urban Development.",
+                    "Housing Choice Vouchers, public housing, project-based rental assistance, Low-Income Housing Tax "
+                    "Credits, HOME, CDBG."),
+        "physical": ("Iowa Department of Health and Human Services (Medicaid, Hawki children's coverage, public health); "
+                     "local public health agencies; federally funded community health centers (HRSA).",
+                     "Medicaid, Hawki, Medicare, community health centers, local public health programs."),
+        "mental": ("Iowa Department of Health and Human Services (mental health and substance use services, through "
+                   "regional behavioral health districts); Medicaid; 988 crisis line.",
+                   "Medicaid behavioral health, community mental health centers, federal opioid response and settlement "
+                   "funds, crisis services."),
+        "safety": ("City police, county sheriffs and the courts; Iowa Department of Public Safety (Iowa State Patrol); "
+                   "Governor's Traffic Safety Bureau; Iowa Attorney General (crime victim assistance).",
+                   "Local police and fire budgets, victim services, highway safety grants, violence prevention grants."),
+        "social": ("Local public libraries (with state support through the State Library of Iowa); transit agencies; "
+                   "the state broadband office; county auditors, who run elections.",
+                   "State library support, transit funding, broadband expansion grants, park and recreation programs."),
+    },
 }
 
 

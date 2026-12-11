@@ -56,7 +56,11 @@ def state_footer():
             "0.3 points for percentages. U.S. targets are Healthy People 2030 national targets where one exists for a close "
             "match; most are age-adjusted and the local figures are not. Public money is shown beside conditions. It does "
             "not show what the money caused.</p>"
-            "<p><b>Sources.</b> " + "; ".join(srcs) + ". Map: Census Bureau TIGERweb (2020 tracts and counties; 120th "
+            + ("" if "childcare_programs_per1k" in data["measures"] else
+               f"<p><b>Child care.</b> Licensed child care programs per 1,000 young children and the share of programs with "
+               f"a high quality rating are not on this page. {SNAME} has no public file that lists every licensed "
+               f"program with its address.</p>")
+            + "<p><b>Sources.</b> " + "; ".join(srcs) + ". Map: Census Bureau TIGERweb (2020 tracts and counties; 120th "
             "Congressional Districts), " + CFG["district_src"] + ", 2020 census block population.</p>"
             "<p>Built by Data 4 The People. Method notes for every source are in DATASETS.md in the project repository.</p>")
 

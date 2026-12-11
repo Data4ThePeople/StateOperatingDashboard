@@ -331,3 +331,27 @@ College tract counts are now 89 (Ohio), 95 (Georgia) and 106 (Illinois); every c
 cases the agent named (39065000401, 39049001121, 13121006602, 17031251000) are no longer flagged. The margin test
 itself has not had an independent check. The agent did not check facility lists for the smallest prison
 tracts, and its margins of error are approximate.
+
+## Iowa Community Well-Being page, December 11, 2026
+
+The Iowa page (`dist/iowa/`) uses the same scripts with `D4TP_STATE=ia`. The script changes for Iowa (a retry when
+TIGERweb returns an error, blank years filled into trend lines that skip them, a child care note in the footer when
+a state has no child care file) do not change the Ohio, Georgia or Illinois pages: rebuilt, they differ only in the
+"Updated" date, and they were left at their earlier build.
+
+**Checked by Claude's own scripts (not independent):**
+- **National checks.** All 41 Iowa figures in `50_national.py` match their county layers.
+- **Schools.** Iowa figures built from district rows match the Iowa Department of Education's state rows:
+  - Grade 3 English: 68.0 vs 67.9 in 2024-2025, and within 0.1 point in every year.
+  - Grade 3 math: 75.8 vs 75.8 in 2024-2025, and within 0.1 point in every year.
+  - Chronic absence: 16.2 vs 15.8 in 2024-2025, and 0.3 to 0.9 points above the Department in every year. A student
+    who moved between districts counts in each district's file.
+- **District lines.** The 4 districts have 797,551 to 797,645 residents in 2020 and sum to 3,190,369. No county
+  and no tract is split by a district line.
+- **Turnout.** The county vote sum equals the official state total.
+- **Crime.** The 14 Iowa State Patrol units (ORI IAIHP) and statewide agencies with no population are left out of
+  county totals.
+- **Rendering.** The default view (counties, economic security) renders in headless Chrome. Other measures, levels
+  and profiles were not clicked through: the Chrome extension was not connected.
+
+**Not on the page.** Child care programs and ratings: Iowa has no public provider file with addresses.

@@ -1,4 +1,4 @@
-"""Per-state settings. Pick the state with the environment variable D4TP_STATE (oh or ga; Ohio when unset).
+"""Per-state settings. Pick the state with the environment variable D4TP_STATE (oh, ga, il or ia; Ohio when unset).
 
 Ohio keeps the original paths (data/raw, data/processed, dist/wellbeing) so its pages and files do not move. Every
 other state reads and writes its own folders (data/raw/<id>, data/processed/<id>), so two states never share a cached
@@ -89,5 +89,33 @@ STATES = {
         "sf_charter": "Charter schools that are their own districts are not in this Census survey.",
         "sf_local": "local sources (mostly property taxes)",
         "snap_county": False,     # FNS-388A Illinois lines are state service offices, not counties
+    },
+    "ia": {
+        "fips": "19", "abbr": "IA", "name": "Iowa", "key": "iowa",
+        "counties": [f"19{n:03d}" for n in range(1, 198, 2)],
+        "lat": 42.0,
+        "ucr": "14",
+        "state_police_ori": "IAIHP",   # checked against the FBI agency list in 43_crime.py's output
+        "page": "iowa",
+        "district_map": "2021 map, first used in 2022",
+        "district_year": "2021",
+        "district_foot": ("the map Iowa enacted in 2021, first used in the 2022 election, from the Census Bureau's 119th "
+                          "Congress block file."),
+        "districts": 4,
+        "pop2020": 3190369,
+        "pop_spread": 94,         # Iowa builds districts from whole counties: 797,551 to 797,645
+        "townships": True,
+        "district_src": "Census Bureau 119th Congress block assignment file (the map Iowa enacted in 2021)",
+        "medicaid_note": " The 2010-2014 period mostly predates Iowa's 2014 Medicaid expansion.",
+        "medsl_date": "2026-04-28",
+        "lib_fy": "July {fy0} to June {fy} in Iowa",
+        "sf_rows": (300, 400),
+        # 03 K-12 districts and 01 elementary-only districts (whose older students attend a neighboring district, so
+        # no one counts twice); 07 are the area education agencies
+        "sf_levels": ("01", "03"),
+        "sf_other": "Area education agencies",
+        "sf_other_short": "area education agencies",
+        "sf_charter": "Charter schools that are their own districts are not in this Census survey.",
+        "sf_local": "local sources (mostly property taxes)",
     },
 }

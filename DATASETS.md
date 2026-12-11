@@ -1641,3 +1641,66 @@ edited June 23, 2026. Each program has a mapped location and an ExceleRate Illin
 or Gold Circle of Quality). Programs are placed in tracts by location, as in Ohio. The rated share counts Silver and
 Gold, as Ohio counts Silver and Gold in Step Up To Quality; "Licensed" and Bronze count as not rated Silver or Gold. The state
 licensing list (DCFS) has more programs, including school-age-only ones, but it has no ratings.
+
+## Iowa Community Well-Being page (same build, Iowa sources and differences)
+
+**What it is.** `dist/iowa/index.html`, built by the same scripts with `D4TP_STATE=ia`. It covers Iowa's 99
+counties, its 4 congressional districts and its 2020 census tracts, with the same measures, roles, standards, colors
+and comparisons as the Ohio page, except where noted here. Layer files are in `data/processed/ia/` and raw downloads
+in `data/raw/ia/`. `docs/MEASURES_IA.md` is written from the measure list.
+
+**Congressional districts.** The map Iowa enacted in 2021, first used in the 2022 election, from the Census Bureau's
+119th Congress block assignment file. Iowa law builds congressional districts from whole counties, so the four
+districts are not equal to the person: they have 797,551 to 797,645 residents in 2020, and the blocks sum to Iowa's
+3,190,369. No county is split, so each district is a set of whole counties and no tract is split by a district line. Tracts outside a census place are named by township, as in Ohio.
+
+**Schools (`scripts/49_schools_ia.py`).** Iowa Department of Education district files from its Education Statistics
+page (https://educate.iowa.gov/pk-12/data/education-statistics), saved in `data/raw/ia/iowa_doe/`. Both files give
+each district's county, which is the county of its administrative office. Counties are matched by name.
+
+Third grade results:
+- "Assessments - Proficiency Rate" public district files, ELA and Math sheets: the number of third graders proficient
+  and the number tested on the Iowa Statewide Assessment of Student Progress (ISASP), including students who took the
+  alternate test. Spring 2019 and spring 2021 to 2025. There was no test in spring 2020.
+- County figure = students proficient / students tested, summed over the county's districts. Independent charter
+  organizations (district codes 8100 to 8400) count like districts, as charter schools do in Illinois's test results.
+- Districts with fewer than 10 tested show "small N" and are left out (5 to 12 a year). Students the Department
+  reports only at the state level (district 9098) are left out of counties and of the Iowa figure.
+- Spring 2021 leaves out students tested remotely, and from spring 2022 the Department leaves out English learners
+  in their first or second year in U.S. schools, so those years are not fully comparable with 2019.
+- Iowa replaced ISASP with Iowa LEAD in spring 2026, with new achievement levels that the Department says should not
+  be compared with ISASP. District results were due the week of December 14, 2026, after this page was built.
+- The Iowa figure built from the districts is within 0.1 point of the Department's state row in every year.
+
+Chronic absence:
+- "Chronic Absenteeism by District" files, school years 2016-2017 to 2024-2025, except 2019-2020: the number of
+  K-12 students chronically absent and the number enrolled (students enrolled at least 10 days).
+- Public school districts only. Independent charter organizations (codes 8100 to 8400; 1 to 4 a year from 2022-2023)
+  are left out, as in Illinois.
+- A student who moved between districts can count in each. The Iowa figure built from the districts is therefore 0.3
+  to 0.9 points above the Department's state row (16.2% against 15.8% in 2024-2025). The Department's figures are
+  kept in the layer's extras.
+- Iowa's 2024 attendance law (Senate File 2435) lets districts treat some absences as exempt for truancy steps. The
+  Department says those exemptions are applied only in each district's own system, not in the data it reports.
+
+**SNAP (FNS-388A county file).** FNS's Iowa lines are counties. The county sum equals the state total in every July
+except 2024, when it is 2,632 people below it.
+
+**Libraries (IMLS Public Libraries Survey).** The same rule as Georgia and Illinois. In FY2024, 1 of 544 Iowa
+systems has a building in more than one county. Iowa libraries report for a July to June fiscal year.
+
+**School finance (Census Annual Survey of School System Finances).** K-12 districts (03) and elementary-only
+districts (01) are used, each placed in the county the Census file gives (CONUM). The 9 elementary-only districts
+send their older students to a neighboring district, so no student counts twice. The 9 area education agencies (07)
+are left out.
+
+**Election returns (MEDSL 2024 precinct file).** The county sum equals Iowa's official presidential total.
+
+**Crime (FBI Return A).** Iowa's UCR state code is 14. Iowa State Patrol units (ORIs starting IAIHP) are left out of
+county totals, as are statewide agencies with no population (Department of Public Safety, Division of Criminal
+Investigation, Division of Narcotics Enforcement) and federal agencies. Coverage fell to 77.7% of Iowa residents in
+2018. The zero-month rule in the FBI Return A section also applies.
+
+**Child care.** Not on the Iowa page. Iowa has no public file that lists every licensed center and registered child
+development home with its address. The Iowa Department of Health and Human Services posts PDF lists of IQ4K-rated
+programs only, and the Iowa Child Care Connect search has no export.
