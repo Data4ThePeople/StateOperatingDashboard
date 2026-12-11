@@ -355,3 +355,39 @@ a state has no child care file) do not change the Ohio, Georgia or Illinois page
   and profiles were not clicked through: the Chrome extension was not connected.
 
 **Not on the page.** Child care programs and ratings: Iowa has no public provider file with addresses.
+
+**Independent tie-out, December 11, 2026.** A fresh agent that had not seen the build pulled every source again and
+recomputed the page from the method in `DATASETS.md`. It covered:
+- Iowa Department of Education (third grade results for 2019, 2021 and 2025, and 2024-2025 chronic absence),
+- ACS (counties, all 896 tracts and all 4 districts, with margins of error and bracket medians),
+- the 119th Congress block file,
+- LAUS, QCEW, PLACES, FBI Return A (2025 and 2018), IMLS, Census school finance, MEDSL,
+- the prison and college flags,
+- SAIPE, BEA, HUD, County Health Rankings, FARS, overdose deaths and County Business Patterns.
+
+Every value it recomputed matched the page, mostly at full precision. It also confirmed that the page's embedded data
+and `tracts.json` match `data.json`.
+
+Fixed after the check:
+- **Footer commute sentence.** It read "0 have no commuters at all, 1 has 2 to 2". It now reads "1 has 2 commuters".
+  The Georgia and Illinois text does not change.
+- **Footer district sentence.** It described split tracts, which Iowa does not have. For a state with no split tract
+  it now says the districts are made of whole counties.
+- **Library note.** "1 of 544 Iowa library systems have" now reads "has".
+- **Zero-month rule wording in `DATASETS.md`.** The average is over the agency's other months that had any property
+  crimes. Read the other way, Iowa's 2018 rates would be 244.4 and 1,707 instead of the page's 245.5 and 1,714. The
+  2025 rates are the same either way.
+- **Prison and college section of `DATASETS.md`.** Now covers four pages, with Iowa rows.
+
+Open (Eric's call):
+- **Agencies with zero property crimes all year.** In 2018, West Des Moines (66,965 residents), Hiawatha, Nevada,
+  Louisa County and Greene County report 12 months with no property crimes. The zero-month rule cannot catch an
+  agency that is zero every month, so they stay in the 2018 Iowa rate. Other years and states were not checked.
+
+**Not checked.**
+- SNAP persons (FNS-388A), including the 2024 gap between the county sum and the state total.
+- Chronic absence before 2024-2025.
+- LAUS and QCEW outside the 8 test counties.
+- ACS trend points (2010-2014 and 2015-2019) and the ACS measures not listed above.
+- Most U.S. comparison values.
+- Map shapes, tract names, color breaks and Healthy People targets.

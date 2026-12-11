@@ -31,18 +31,24 @@ def state_footer():
     """Footer for states other than Ohio, with the facts that depend on the data read from notes.json (71_wb_data.py)."""
     nt = json.loads((PROC / "wellbeing" / "notes.json").read_text())
     cs = nt["commute_skipped"]
+    split = sum(1 for t in geo["tracts"].values() if len(t.get("cd") or {}) > 1)
     zero = sum(1 for v in cs.values() if not v)
     few = sorted(int(v) for v in cs.values() if v)
     commute = ""
     if cs:
-        commute = (f"Average commute leaves out the {len(cs)} tract{'s' if len(cs) != 1 else ''} with residents that have no "
-                   f"travel time figure ({zero} ha{'ve' if zero != 1 else 's'} no commuters at all"
-                   + (f", {len(few)} ha{'ve' if len(few) != 1 else 's'} {few[0]} to {few[-1]}" if few else "") + "). ")
+        parts = ([f"{zero} ha{'ve' if zero != 1 else 's'} no commuters at all"] if zero else []) + (
+            [f"{len(few)} ha{'ve' if len(few) != 1 else 's'} " + (f"{few[0]} to {few[-1]}" if few[0] != few[-1] else
+                                                                   f"{few[0]} commuter{'s' if few[0] != 1 else ''}")]
+            if few else [])
+        commute = (f"Average commute leaves out the {len(cs)} tract{'s' if len(cs) != 1 else ''} with residents that "
+                   f"ha{'ve' if len(cs) != 1 else 's'} no travel time figure ({', '.join(parts)}). ")
     return ("<p><b>How the three levels are built.</b> Counties: each source's published county figures. Census tracts: "
             "2020 tracts, with American Community Survey 2020-2024 estimates and CDC PLACES model estimates; a survey "
             "estimate whose margin of error is large next to its value is hatched. Congressional districts: "
-            + CFG["district_foot"] + " Each district adds up the tracts with district residents; a tract split by a "
-            "district line counts by the share of its 2020 residents inside the line. " + commute +
+            + CFG["district_foot"] + (" Each district adds up the tracts with district residents; a tract split by a "
+            "district line counts by the share of its 2020 residents inside the line. " if split else
+            f" {SNAME}'s districts are made of whole counties, so each district adds up its tracts and no tract is "
+            "split by a district line. ") + commute +
             "Measures that sources publish only for whole counties are not shown for districts or tracts. HUD subsidized "
             "housing is shown for counties and tracts but not districts, because HUD withholds or leaves out many tract "
             "values, so a district total would be incomplete. An estimate is hatched when its margin of error is more than "

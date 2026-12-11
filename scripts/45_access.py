@@ -352,7 +352,8 @@ def main():
     lib_note = ("Each library system is counted in the county of its main office and divided by the "
                 "county's whole population. Some systems serve school districts that reach into a neighboring "
                 f"county. The {SNAME} figure adds up all {SNAME} systems.") if ST_ID == "oh" else (
-                f"{len(multi[latest_fy])} of {lib[latest_fy][5]} {SNAME} library systems have a central or branch library in "
+                f"{len(multi[latest_fy])} of {lib[latest_fy][5]} {SNAME} library systems "
+                f"{'has' if len(multi[latest_fy]) == 1 else 'have'} a central or branch library in "
                 "more than one county. Each such system's total is split among those counties by population, so they "
                 f"share its per-person figure; other systems count in their own county. The {SNAME} figure adds up all "
                 f"{SNAME} systems.")

@@ -601,7 +601,7 @@ How we build a county figure:
 - **Offenses.** Violent crime is murder and nonnegligent manslaughter, rape, robbery and aggravated assault. Return A's assault total includes simple assault, so aggravated assault is the assault total minus simple assault. Property crime is burglary, larceny-theft and motor vehicle theft.
 - **Reported month.** A month counts as reported when the record shows a nonzero date of last update (including a month with card type 4, "not available", and zero counts), or an actual-offense card of type 5 (submitted). We checked this against the participation numbers on the CDE agency pages for 24 Ohio agencies in 2019, 2021 and 2025: 859 of 864 agency-months agreed. In the other 5, the CDE page showed a report that the master file did not.
 - **Full-year agencies only.** An agency counts toward a county's rate only if it reported all 12 months. We do not fill in missing months.
-- **Zero months (added November 18, 2026, for every state).** A month marked as reported but with no burglary, theft or vehicle theft at all counts as not reported when the agency averages 10 or more of those crimes in its other reported months, since a true zero is then very unlikely. In Ohio this removes 0 to 6 agencies a year. The largest is Cleveland in 2015, which has one month with no property crimes against about 1,300 in a typical month; Cuyahoga's 2015 figure is therefore marked low reporting, and Ohio's 2015 rate falls from 305 to 272 violent crimes per 100,000. Others include Butler County's sheriff in 2021 and Strongsville in 2025. The 2025 Ohio figures change from 294 to 295 (violent) and 1,513 to 1,517 (property).
+- **Zero months (added November 18, 2026, for every state).** A month marked as reported but with no burglary, theft or vehicle theft at all counts as not reported when the agency averages 10 or more of those crimes in its other reported months that had any (months with zero are left out of the average), since a true zero is then very unlikely. In Ohio this removes 0 to 6 agencies a year. The largest is Cleveland in 2015, which has one month with no property crimes against about 1,300 in a typical month; Cuyahoga's 2015 figure is therefore marked low reporting, and Ohio's 2015 rate falls from 305 to 272 violent crimes per 100,000. Others include Butler County's sheriff in 2021 and Strongsville in 2025. The 2025 Ohio figures change from 294 to 295 (violent) and 1,513 to 1,517 (property).
 - **County assignment.** The FBI codes each agency's population to up to three counties. UCR county codes number Ohio's counties A to Z (1 = Adams, 88 = Wyandot), so FIPS = 2 x code - 1. We use the FBI's county fields, not our own geography.
 - **Agencies spanning counties.** 54 Ohio agencies had population in more than one county in 2025 (Columbus covers parts of Franklin, Delaware and Fairfield). We split the population as the FBI does. The FBI does not split offenses by county, so we split them in the same shares as the population. This assumes crime is spread evenly across an agency's area.
 - **Agencies covered by another agency.** Some small departments do not report on their own; a sheriff or nearby city reports for them. The FBI puts their offenses and their population in the covering agency's record, so we skip the covered agency to avoid counting it twice. With this rule, the FBI's county populations add up to the Census estimate for Ohio exactly in 2025 (11,900,510), and each county is within 2.3% of its Census estimate.
@@ -1404,7 +1404,7 @@ in the measure's units. Measures without a direction, and public money, use fift
 lines changed in 2020 and the district lines are new, so a tract shows its county's trend and a district shows
 Ohio's.
 
-## Prison and college towns (all three Community Well-Being pages)
+## Prison and college towns (all four Community Well-Being pages)
 
 Some places have a large group of residents who move a measure for reasons that are not about the people who live
 there otherwise. The pages outline these places with a dashed line on the map, mark them with † in the ranked list,
@@ -1427,7 +1427,7 @@ and add a note in the place's profile. They do not change any value. Built in `s
   health insurance figures already leave out people in institutions. Where the prison note applies, it replaces the
   general group quarters flag on prime-age workers.
 - **Districts** add up their tracts, weighted by the share of each tract's 2020 residents inside the line. No
-  district reaches 5% in any of the three states.
+  district reaches 5% in any of the four states.
 - **Limits.** The counts are from April 2020. A prison that opened, closed or changed size since then is not reflected.
   Census group quarters counts include the noise the Census Bureau adds to protect privacy, so a tract within a few
   people of 5% could fall on either side.
@@ -1438,6 +1438,7 @@ and add a note in the place's profile. They do not change any value. Built in `s
 | Ohio | 8 (Noble is highest at 26.7%) | 63 |
 | Georgia | 29 (Wheeler is highest at 45.2%) | 120 |
 | Illinois | 19 (Brown is highest at 37.3%) | 60 |
+| Iowa | 6 (Page is highest at 11.4%) | 23 |
 
 **College towns.**
 - **Source.** American Community Survey 2020-2024 table B14006, poverty status by school enrollment, for people 3 and
@@ -1472,6 +1473,7 @@ and add a note in the place's profile. They do not change any value. Built in `s
 | Ohio | 1 (Athens, 7.8 points) | 89 |
 | Georgia | 4 (Clarke, Bulloch, Baldwin and Lumpkin) | 95 |
 | Illinois | 4 (Champaign, Jackson, McDonough and McLean) | 106 |
+| Iowa | 2 (Story, 10.0 points, and Johnson, 8.5 points) | 47 |
 
 ## Georgia Community Well-Being page (same build, Georgia sources and differences)
 
@@ -1547,7 +1549,7 @@ Chatham, Augusta in Richmond, Thomson in McDuffie). Reporting coverage fell in 2
 newer reporting system, and many counties are below 80% coverage in later years. The same coverage rules as Ohio
 apply, including the zero-month rule in the FBI Return A section: a month marked as reported but with no burglary,
 theft or vehicle theft at all counts as not reported when the agency averages 10 or more of those crimes in its other
-reported months.
+reported months that had any.
 Savannah's 2025 file is marked complete but has no thefts in 8 months, so Chatham County is shown as low reporting
 for 2025.
 

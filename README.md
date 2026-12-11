@@ -123,5 +123,5 @@ Downloads are cached in `data/raw/`, so a second run does not pull them again.
 - **Checks.** Two independent checks of the Ohio County Dashboard recomputed every measure from the publishers
   and matched every value. Ohio's crime rate is built the same way as the county rates, not taken from the FBI's
   statewide estimate. The Ohio Community Well-Being page had its own independent check on November 17, 2026. The
-  Georgia and Illinois pages had theirs on November 18, 2026. The district pages have not had one yet. `TIEOUT.md` lists
+  Georgia and Illinois pages had theirs on November 18, 2026, and the Iowa page on December 11, 2026. The district pages have not had one yet. `TIEOUT.md` lists
   what has been checked and what has not.
