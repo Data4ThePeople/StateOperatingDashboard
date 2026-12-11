@@ -102,7 +102,11 @@ def parse_year(year):
         other = [p for ok, p in zip(months, mprop) if ok and p > 0]
         if other and sum(other) / len(other) >= 10:
             months = [ok and p != 0 for ok, p in zip(months, mprop)]
-        rec = {"ori": a["ori"], "group": a["group"], "covered_by": a["covered_by"].strip(),
+        # An agency that serves residents and has no burglary, theft or vehicle theft in any month of the year is
+        # treated as not reporting that year: West Des Moines (about 67,000 people) has 12 such months in 2018.
+        if sum(mprop) == 0 and sum(n for _, n in pops) > 0:
+            months = [False] * 12
+        rec ={"ori": a["ori"], "group": a["group"], "covered_by": a["covered_by"].strip(),
                "name": a["name"].strip(), "months": months, "off": off, "pops": pops}
         if rec["ori"] in out:   # a few duplicate rows: keep the one with more reported months
             if sum(out[rec["ori"]]["months"]) >= sum(months):

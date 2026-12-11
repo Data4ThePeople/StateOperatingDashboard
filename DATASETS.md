@@ -594,7 +594,7 @@ The owner asked for "petty crime." The FBI has no category by that name; propert
 
 **Version and vintage.** The 2025 file is dated 2026-05-07. The CDE site says its crime data were refreshed 2026-10-15, so the website can show counts a little higher than the master file. Example: Columbus Police, 2025 violent crime, 3,517 in the master file and 3,590 on the CDE agency page (most of the gap is rape, 987 vs. 1,040). Vinton County Sheriff: 21 vs. 22 violent, 40 vs. 40 property.
 
-**Coverage.** 2015 through 2025. Ohio has about 950 agencies in each file. About half of them sent all 12 months in a given year. Statewide, agencies that sent all 12 months served 80.7% to 90.4% of Ohioans, depending on the year (85.6% in 2025).
+**Coverage.** 2015 through 2025. Ohio has about 950 agencies in each file. About half of them sent all 12 months in a given year. Statewide, agencies that sent all 12 months served 80.6% to 90.4% of Ohioans, depending on the year (85.6% in 2025).
 
 How we build a county figure:
 
@@ -602,6 +602,7 @@ How we build a county figure:
 - **Reported month.** A month counts as reported when the record shows a nonzero date of last update (including a month with card type 4, "not available", and zero counts), or an actual-offense card of type 5 (submitted). We checked this against the participation numbers on the CDE agency pages for 24 Ohio agencies in 2019, 2021 and 2025: 859 of 864 agency-months agreed. In the other 5, the CDE page showed a report that the master file did not.
 - **Full-year agencies only.** An agency counts toward a county's rate only if it reported all 12 months. We do not fill in missing months.
 - **Zero months (added November 18, 2026, for every state).** A month marked as reported but with no burglary, theft or vehicle theft at all counts as not reported when the agency averages 10 or more of those crimes in its other reported months that had any (months with zero are left out of the average), since a true zero is then very unlikely. In Ohio this removes 0 to 6 agencies a year. The largest is Cleveland in 2015, which has one month with no property crimes against about 1,300 in a typical month; Cuyahoga's 2015 figure is therefore marked low reporting, and Ohio's 2015 rate falls from 305 to 272 violent crimes per 100,000. Others include Butler County's sheriff in 2021 and Strongsville in 2025. The 2025 Ohio figures change from 294 to 295 (violent) and 1,513 to 1,517 (property).
+- **Zero years (added December 11, 2026, for every state).** An agency that serves residents and has no burglary, theft or vehicle theft in any month of the year counts as not reporting that year. The zero-month rule cannot catch these agencies, because it compares a zero month with the agency's other months. In Ohio this removes 0 to 3 small agencies a year (the largest is Perry Township, about 4,500 people, in 2015 and 2016), and Ohio's 2025 figures do not change. Some of the agencies removed, mostly small towns, may truly have had no property crimes; leaving a small town out changes its county's rate only a little.
 - **County assignment.** The FBI codes each agency's population to up to three counties. UCR county codes number Ohio's counties A to Z (1 = Adams, 88 = Wyandot), so FIPS = 2 x code - 1. We use the FBI's county fields, not our own geography.
 - **Agencies spanning counties.** 54 Ohio agencies had population in more than one county in 2025 (Columbus covers parts of Franklin, Delaware and Fairfield). We split the population as the FBI does. The FBI does not split offenses by county, so we split them in the same shares as the population. This assumes crime is spread evenly across an agency's area.
 - **Agencies covered by another agency.** Some small departments do not report on their own; a sheriff or nearby city reports for them. The FBI puts their offenses and their population in the covering agency's record, so we skip the covered agency to avoid counting it twice. With this rule, the FBI's county populations add up to the Census estimate for Ohio exactly in 2025 (11,900,510), and each county is within 2.3% of its Census estimate.
@@ -1551,7 +1552,10 @@ apply, including the zero-month rule in the FBI Return A section: a month marked
 theft or vehicle theft at all counts as not reported when the agency averages 10 or more of those crimes in its other
 reported months that had any.
 Savannah's 2025 file is marked complete but has no thefts in 8 months, so Chatham County is shown as low reporting
-for 2025.
+for 2025. The zero-year rule matters most in 2018, when 79 Georgia agencies serving about 286,000 people
+reported 12 months with no property crimes (the largest is the Bartow County sheriff, about 72,000 people). Counties
+below 80% coverage in 2018 rise from 20 to 37 with the rule, and Georgia's 2018 rates are 333 violent and 2,593
+property crimes per 100,000.
 
 **Age (ACS table B23001).** The sanity check on county margins of error allows up to 20 points, against 10 for Ohio.
 Georgia's smallest counties have about 1,500 to 3,000 residents.
@@ -1631,7 +1635,8 @@ Illinois figure uses the official state total.
 **Crime (FBI Return A).** Illinois's UCR state code is 12. Illinois State Police units are left out of county
 totals: one per county (ORI ending in SP) plus those in agency groups 8E and 9E, the same groups left out for Ohio. The files number counties in FIPS order. Coverage fell to 25% of
 Illinois residents in 2021, the year Chicago reported 6 months, so most counties have no 2021 figure. The zero-month
-rule in the FBI Return A section also applies.
+and zero-year rules in the FBI Return A section also apply. The zero-year rule removes 7 to 44 agencies a year, most
+of them villages with fewer than 1,000 people, and adds 0 to 3 counties a year to those below 80% coverage.
 
 **Jobs (QCEW).** Where BLS withholds a county's private total, its industry shares are left blank.
 
@@ -1700,8 +1705,11 @@ are left out.
 
 **Crime (FBI Return A).** Iowa's UCR state code is 14. Iowa State Patrol units (ORIs starting IAIHP) are left out of
 county totals, as are statewide agencies with no population (Department of Public Safety, Division of Criminal
-Investigation, Division of Narcotics Enforcement) and federal agencies. Coverage fell to 77.7% of Iowa residents in
-2018. The zero-month rule in the FBI Return A section also applies.
+Investigation, Division of Narcotics Enforcement) and federal agencies. Coverage fell to 74.6% of Iowa residents in
+2018. The zero-month and zero-year rules in the FBI Return A section also apply. The zero-year rule matters most in
+2017 through 2020, when 5 to 22 agencies a year reported 12 months with no property crimes (in 2018, West Des Moines
+with about 67,000 people, plus Louisa County, Hiawatha, Nevada and Greene County). Iowa's 2018 rates are 256 violent
+and 1,785 property crimes per 100,000 with the rule, against 246 and 1,714 without it.
 
 **Child care.** Not on the Iowa page. Iowa has no public file that lists every licensed center and registered child
 development home with its address. The Iowa Department of Health and Human Services posts PDF lists of IQ4K-rated

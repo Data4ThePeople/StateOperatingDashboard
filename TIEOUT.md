@@ -375,14 +375,19 @@ Fixed after the check:
   it now says the districts are made of whole counties.
 - **Library note.** "1 of 544 Iowa library systems have" now reads "has".
 - **Zero-month rule wording in `DATASETS.md`.** The average is over the agency's other months that had any property
-  crimes. Read the other way, Iowa's 2018 rates would be 244.4 and 1,707 instead of the page's 245.5 and 1,714. The
+  crimes. Read the other way, Iowa's 2018 rates would be 244.4 and 1,707 instead of 245.5 and 1,714 (the page's figures before the zero-year rule below). The
   2025 rates are the same either way.
 - **Prison and college section of `DATASETS.md`.** Now covers four pages, with Iowa rows.
 
-Open (Eric's call):
+Decided by Eric, December 11, 2026:
 - **Agencies with zero property crimes all year.** In 2018, West Des Moines (66,965 residents), Hiawatha, Nevada,
   Louisa County and Greene County report 12 months with no property crimes. The zero-month rule cannot catch an
-  agency that is zero every month, so they stay in the 2018 Iowa rate. Other years and states were not checked.
+  agency that is zero every month. The new zero-year rule (`DATASETS.md`, FBI Return A) treats such an agency as not
+  reporting that year, in all four states. Checked after the change: Ohio's 2025 state and county figures are
+  unchanged, and 2 Ohio counties change in earlier years. Georgia 2018 changes most (79 agencies, about 286,000
+  people; counties below 80% coverage go from 20 to 37). Iowa's 2018 rates go from 245.5 to 255.5 (violent) and
+  1,714 to 1,785 (property), and coverage from 77.7% to 74.6%. Illinois rates rise by 0 to 9 per 100,000. This
+  change has not had its own independent check.
 
 **Not checked.**
 - SNAP persons (FNS-388A), including the 2024 gap between the county sum and the state total.
