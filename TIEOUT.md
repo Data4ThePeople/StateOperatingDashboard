@@ -414,7 +414,8 @@ Independent check by a fresh agent that had the FBI Return A master files (cache
   way, Chattooga County, Georgia, 2018 would have a value and Georgia's 2018 rates would be 332.7 and 2,589.3); the Iowa
   paragraph now gives the counties below 80% added in 2017, 2019 and 2020; the Wood County Park District (group 9E) is
   noted as left out.
-- **Open (Eric's call):** Georgia and Illinois state agencies that carry a county code stay in county figures (Illinois
-  Secretary of State Police in Sangamon, Georgia Forestry Commission and Georgia DOT investigators in Bibb and Fulton).
-  Leaving them out, as Ohio's text describes, would lower Sangamon's property rate by up to about 25 per 100,000.
+- **Decided by Eric, December 14, 2026:** statewide state agencies that carry a county code are now left out in Georgia
+  and Illinois, as in Ohio (list in `scripts/states.py`, `state_agency_oris`). Checked after the change: Sangamon's
+  property rate falls by up to 24 per 100,000 and its violent rate by up to 2; Bibb's property rate by up to 3; Georgia
+  and Illinois statewide rates move by 0.4 or less. This change has not had its own independent check.
 - **Not checked:** fresh downloads from the FBI site, the FBI's state estimates, and the drawn charts.

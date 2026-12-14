@@ -121,6 +121,8 @@ def excluded(a):
         return "covered by another agency"
     if a["group"] in STATE_POLICE_GROUPS or re.match(CFG["state_police_ori"], a["ori"]):
         return "state police"
+    if a["ori"] in CFG.get("state_agency_oris", {}):
+        return "state or federal agency"
     if not a["ori"][2:5].isdigit():
         if sum(n for _, n in a["pops"]) > 0:
             return None         # big-city ORIs such as OHCOP00 (Columbus) have letters too

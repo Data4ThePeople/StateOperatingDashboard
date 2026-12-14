@@ -1544,7 +1544,12 @@ level codes 01, 02, 03 or 06, placed in the county the Census file gives (it agr
 service agencies (07) are left out. State charter schools are not in this survey.
 
 **Crime (FBI Return A).** Georgia's UCR state code is 10. Georgia State Patrol posts (ORI prefix GAGSP) are left out
-of county totals, as the Ohio State Highway Patrol is for Ohio. The files number counties in FIPS order (McDuffie and
+of county totals, as the Ohio State Highway Patrol is for Ohio. So are five statewide state agencies that the FBI
+codes to their headquarters county: the Georgia Forestry Commission (Bibb), the Georgia Drugs and Narcotics Agency, the
+Georgia DOT Office of Investigations, the State Board of Workers' Compensation fraud unit (all Fulton) and a Department
+of Natural Resources law enforcement district office (Walton). Leaving them out changes Bibb's property rate by up to 3
+per 100,000. State agencies tied to one place, such as state university police, the Capitol Police and the Georgia
+World Congress Center, still count in their county, as campus police do in Ohio. The files number counties in FIPS order (McDuffie and
 McIntosh before Macon), which was checked against known agencies (Atlanta in Fulton and DeKalb, Savannah in
 Chatham, Augusta in Richmond, Thomson in McDuffie). Reporting coverage fell in 2019 as Georgia moved to the FBI's
 newer reporting system, and many counties are below 80% coverage in later years. The same coverage rules as Ohio
@@ -1633,7 +1638,9 @@ sum is then within 919 votes of the official state total, which counts declared 
 Illinois figure uses the official state total.
 
 **Crime (FBI Return A).** Illinois's UCR state code is 12. Illinois State Police units are left out of county
-totals: one per county (ORI ending in SP) plus those in agency groups 8E and 9E, the same groups left out for Ohio. The files number counties in FIPS order. Coverage fell to 25% of
+totals: one per county (ORI ending in SP) plus those in agency groups 8E and 9E, the same groups left out for Ohio. The Secretary of State Police, a statewide
+agency the FBI codes to Sangamon County, is also left out; this lowers Sangamon's property rate by up to 24 per 100,000
+and its violent rate by up to 2. The files number counties in FIPS order. Coverage fell to 25% of
 Illinois residents in 2021, the year Chicago reported 6 months, so most counties have no 2021 figure. The zero-month
 and zero-year rules in the FBI Return A section also apply. The zero-year rule removes 7 to 44 agencies a year, most
 of them villages with fewer than 1,000 people, and adds 0 to 3 counties a year to those below 80% coverage.

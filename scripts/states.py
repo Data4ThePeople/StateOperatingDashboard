@@ -38,6 +38,11 @@ STATES = {
         "lat": 32.7,
         "ucr": "10",
         "state_police_ori": "GAGSP",
+        # Statewide state agencies the FBI codes to their headquarters county; left out of county crime figures
+        "state_agency_oris": {"GA01102": "Georgia Forestry Commission", "GA06016": "Georgia Drugs and Narcotics Agency",
+                              "GA06020": "Georgia DOT Office of Investigations",
+                              "GA06049": "State Board of Workers' Compensation fraud unit",
+                              "GA14704": "Department of Natural Resources law enforcement district office"},
         "page": "georgia",
         "district_map": "2023 map, first used in 2024",
         "district_year": "2023",
@@ -66,6 +71,8 @@ STATES = {
         "ucr": "12",
         # Illinois State Police appear as one unit per county (IL001SP ... ADAMS STATE POLICE) and group 9E units
         "state_police_ori": r"IL\d{3}SP$",
+        # Statewide state agency the FBI codes to its headquarters county; left out of county crime figures
+        "state_agency_oris": {"IL08489": "Secretary of State Police"},
         "page": "illinois",
         "district_map": "2021 map, first used in 2022",
         "district_year": "2021",
