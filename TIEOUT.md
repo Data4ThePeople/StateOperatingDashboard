@@ -396,3 +396,25 @@ Decided by Eric, December 11, 2026:
 - ACS trend points (2010-2014 and 2015-2019) and the ACS measures not listed above.
 - Most U.S. comparison values.
 - Map shapes, tract names, color breaks and Healthy People targets.
+
+## Crime figures after the zero-year rule, December 14, 2026
+
+Independent check by a fresh agent that had the FBI Return A master files (cached 2015-2025 zips), the method in
+`DATASETS.md` and the built output, but not the crime script or Claude's numbers. It wrote its own parser.
+
+- **Matched:** every county-year for violent rate, property rate and coverage in all four states (Ohio 968, Georgia
+  1,749, Illinois 1,122, Iowa 1,089 cells each), all 33 statewide values per state, every `extras.crime_counts` row,
+  and the data embedded in the Ohio dashboard and the four well-being pages.
+- **Zero-year rule:** its own list of removed agencies matches the counts in `DATASETS.md`. Most removed records have
+  card type 4 ("not available") in every month. The large ones (Bartow County sheriff and East Point in Georgia, West
+  Des Moines, Louisa, Hiawatha and Benton in Iowa, several Illinois sheriffs) have property crimes in nearby years, so
+  they look like reporting gaps. Campton Hills, Illinois, 2023 may be a near-true zero (1 to 7 a year around it).
+- **Fixed in `DATASETS.md`:** the Ohio "Changes over time" coverage figures were stale (now 86.6% to 84.6%, and 30 to
+  32 counties below 80%); the zero-month rule now says the average leaves out zero and negative months (read the other
+  way, Chattooga County, Georgia, 2018 would have a value and Georgia's 2018 rates would be 332.7 and 2,589.3); the Iowa
+  paragraph now gives the counties below 80% added in 2017, 2019 and 2020; the Wood County Park District (group 9E) is
+  noted as left out.
+- **Open (Eric's call):** Georgia and Illinois state agencies that carry a county code stay in county figures (Illinois
+  Secretary of State Police in Sangamon, Georgia Forestry Commission and Georgia DOT investigators in Bibb and Fulton).
+  Leaving them out, as Ohio's text describes, would lower Sangamon's property rate by up to about 25 per 100,000.
+- **Not checked:** fresh downloads from the FBI site, the FBI's state estimates, and the drawn charts.
